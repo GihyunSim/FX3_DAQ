@@ -131,6 +131,7 @@ CyFxAppStart (void)
 
     apiRetStatus = CyU3PDmaChannelCreate (&g_dmaChannel, CY_U3P_DMA_TYPE_MANUAL_IN, &dmaConfig);
     if (apiRetStatus != CY_U3P_SUCCESS)
+
     {
         CyU3PDebugPrint (4, "CyU3PDmaChannelCreate failed, Error code = %d\n", apiRetStatus);
         CyFxAppErrorHandler(apiRetStatus);
