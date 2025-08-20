@@ -34,9 +34,9 @@
 #define CY_FX_DMA_BUF_COUNT             (4)         /* DMA 버퍼 개수 */
 
 /* Endpoint and Socket definitions */
+#define CY_FX_EP_PRODUCER_GPIF_SOCKET   CY_U3P_PIB_SOCKET_0
 #define CY_FX_EP_CONSUMER_USB_SOCKET    CY_U3P_UIB_SOCKET_CONS_1  /* USB EP1 IN이 소비자 */
 #define CY_FX_EP_PRODUCER_USB           (0x81)      /* EP 1 IN */
-
 /* Global Variables */
 static CyU3PThread      g_appThread;                /* Application thread structure */
 static CyU3PDmaChannel  g_dmaChannel;               /* DMA channel handle */
@@ -119,7 +119,7 @@ CyFxAppStart (void)
     CyU3PMemSet((uint8_t *)&dmaConfig, 0, sizeof(dmaConfig));
     dmaConfig.size           = CY_FX_DMA_BUF_SIZE;
     dmaConfig.count          = CY_FX_DMA_BUF_COUNT;
-    dmaConfig.prodSckId      = CY_FX_EP_PRODUCER_SOCKET;
+    dmaConfig.prodSckId      = CY_FX_EP_PRODUCER_GPIF_SOCKET;
     dmaConfig.consSckId      = CY_FX_EP_CONSUMER_USB_SOCKET;
     dmaConfig.dmaMode        = CY_U3P_DMA_MODE_BYTE;
     dmaConfig.notification   = 0; /* No notification needed for manual channel */
